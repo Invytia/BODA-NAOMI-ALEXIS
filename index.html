@@ -64,7 +64,7 @@ p{line-height:1.7;font-size:1.15rem}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ---------- BENDICIÓN ---------- */
-.bless .lead{font-size:1.6rem;font-style:italic;font-weight:300;line-height:1.5;max-width:20ch;margin:0 auto}
+.bless .lead{font-size:1.6rem;font-style:italic;font-weight:300;line-height:1.5;max-width:22ch;margin:0 auto}
 .padrinos{margin-top:8px}
 .padrinos .script{font-size:2.5rem;color:var(--wine);line-height:1.3;margin-top:14px}
 .padrinos .script span{display:block;font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--gold);margin:2px 0}
@@ -79,9 +79,8 @@ p{line-height:1.7;font-size:1.15rem}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-family:var(--sans);font-size:.85rem;font-weight:300}
 .grid .h{color:var(--gold);font-size:.62rem;letter-spacing:.14em;padding-bottom:8px}
 .grid i{font-style:normal;display:grid;place-items:center;height:38px;opacity:.85}
-.grid i.on{position:relative;opacity:1;font-weight:500;color:var(--wine-deep)}
+.grid i.on{position:relative;opacity:1;font-weight:500;color:var(--wine-deep);z-index:0}
 .grid i.on::before{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:var(--gold-soft);z-index:-1;box-shadow:0 0 0 4px rgba(217,194,163,.18)}
-.grid i.on{z-index:0}
 .btn{display:inline-block;margin-top:38px;padding:16px 30px;font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;
   color:var(--ivory);background:var(--wine);border:1px solid var(--wine);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .btn:hover{background:transparent;color:var(--wine)}
@@ -91,7 +90,6 @@ p{line-height:1.7;font-size:1.15rem}
 /* ---------- LUGARES ---------- */
 .place .time{font-size:3.1rem;font-weight:300;line-height:1;margin:8px 0 4px;color:var(--wine)}
 .place h2{margin-top:22px}
-.place .where{font-style:italic;color:var(--gold);margin-top:6px;font-size:1.25rem}
 .map{margin-top:34px;height:270px;padding:7px;background:#fff;border:1px solid var(--gold-soft);box-shadow:0 18px 40px rgba(91,15,34,.15)}
 .map iframe{width:100%;height:100%;border:0;filter:sepia(.25) saturate(.9)}
 
@@ -143,10 +141,10 @@ p{line-height:1.7;font-size:1.15rem}
 
   <!-- BENDICIÓN Y PADRINOS -->
   <section class="bless">
-    <p class="lead rv">Con la bendición de nuestros padres</p>
+    <p class="lead rv">Nos casamos con la bendición de nuestros padres</p>
     <div class="rule rv"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
     <div class="padrinos rv">
-      <div class="small">Nuestros padrinos</div>
+      <div class="small">Nuestros padrinos de velación</div>
       <div class="script">Martha Amezcua Garibay<span>y</span>Juan Manuel Estrada Gómez</div>
     </div>
   </section>
@@ -170,7 +168,7 @@ p{line-height:1.7;font-size:1.15rem}
   <!-- CEREMONIA -->
   <section class="place">
     <div class="small rv">Ceremonia religiosa</div>
-    <div class="time script rv" style="font-family:var(--serif)">1:00 pm</div>
+    <div class="time rv">1:00 pm</div>
     <h2 class="rv">La Purísima Concepción</h2>
     <div class="map rv"><iframe id="mapA" title="Mapa de la ceremonia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <a class="btn rv" id="linkA" target="_blank" rel="noopener">Cómo llegar</a>
