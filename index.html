@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naomi & Alexis · 29 de diciembre de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#5B0F22; --wine-deep:#3A0816; --ivory:#FBF7F2; --paper:#F3EBE2;
+  --gold:#B9966B; --gold-soft:#D9C2A3; --ink:#3B1C25;
+  --serif:'Cormorant Garamond',Georgia,serif; --script:'Pinyon Script',cursive; --sans:'Jost',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#22040C;color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+.page{max-width:520px;margin:0 auto;background:var(--ivory);box-shadow:0 0 80px rgba(0,0,0,.6);overflow:hidden}
+section{position:relative;padding:84px 34px;text-align:center}
+.dark{background:radial-gradient(120% 90% at 50% 0%,var(--wine) 0%,var(--wine-deep) 100%);color:var(--ivory)}
+.paper{background:var(--paper)}
+h2{font-weight:300;font-size:2.1rem;letter-spacing:.04em;line-height:1.15}
+.small{font-family:var(--sans);font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:400;color:var(--gold)}
+.script{font-family:var(--script);font-weight:400}
+.rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:26px auto;color:var(--gold)}
+.rule::before,.rule::after{content:"";width:54px;height:1px;background:currentColor;opacity:.7}
+.rule svg{width:14px;height:14px}
+p{line-height:1.7;font-size:1.15rem}
+
+/* ---------- SOBRE ---------- */
+#env{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;
+  background:radial-gradient(90% 70% at 50% 40%,#5B0F22 0%,#22040C 100%);transition:opacity 1.1s ease,visibility 1.1s}
+#env.gone{opacity:0;visibility:hidden}
+.env{position:relative;width:min(330px,82vw);aspect-ratio:3/2;cursor:pointer;border:0;background:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:bob 5s ease-in-out infinite}
+.env .back{position:absolute;inset:0;background:#F6EEE4;border-radius:3px}
+.env .pocket{position:absolute;inset:0;background:#EFE4D7;border-radius:3px;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.env .flap{position:absolute;left:0;right:0;top:0;height:62%;background:#FBF5EC;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s cubic-bezier(.5,0,.2,1);z-index:3}
+.env .seal{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;z-index:4;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%,#8E2338,#5B0F22 70%);color:#F0DCC0;font-family:var(--script);font-size:1.7rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 0 0 4px rgba(255,255,255,.07),inset 0 0 0 5px rgba(185,150,107,.5);transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .seal{opacity:0}
+.env-hint{font-family:var(--sans);font-size:.72rem;letter-spacing:.4em;color:var(--gold-soft);text-transform:uppercase}
+@keyframes bob{50%{transform:translateY(-8px)}}
+
+/* ---------- AUDIO ---------- */
+#music{position:fixed;right:18px;bottom:18px;z-index:50;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:rgba(58,8,22,.85);color:var(--gold-soft);
+  display:none;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+#music svg{width:18px;height:18px}
+#music:focus-visible,.btn:focus-visible,.env:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:70px 34px}
+.hero::before{content:"";position:absolute;inset:16px;border:1px solid rgba(185,150,107,.55);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:23px;border:1px solid rgba(185,150,107,.22);pointer-events:none}
+.hero .small{margin-bottom:34px}
+.names{font-size:clamp(4.6rem,22vw,6.6rem);line-height:.95;color:#F7EBDD;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.names .amp{display:block;font-size:.42em;color:var(--gold);margin:6px 0 2px}
+.hero .full{font-family:var(--sans);font-weight:300;font-size:.7rem;letter-spacing:.22em;line-height:2;color:var(--gold-soft);text-transform:uppercase;margin-top:34px}
+.hero .date{margin-top:46px;font-size:1.75rem;font-weight:300;letter-spacing:.14em}
+.hero .date small{display:block;font-family:var(--sans);font-size:.7rem;letter-spacing:.4em;color:var(--gold);margin-top:8px;text-transform:uppercase}
+.scroll{position:absolute;bottom:42px;left:50%;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drip 2.4s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- BENDICIÓN ---------- */
+.bless .lead{font-size:1.6rem;font-style:italic;font-weight:300;line-height:1.5;max-width:20ch;margin:0 auto}
+.padrinos{margin-top:8px}
+.padrinos .script{font-size:2.5rem;color:var(--wine);line-height:1.3;margin-top:14px}
+.padrinos .script span{display:block;font-family:var(--serif);font-size:1.1rem;font-style:italic;color:var(--gold);margin:2px 0}
+
+/* ---------- CUENTA ATRÁS / CALENDARIO ---------- */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:34px 0 54px}
+.count div{border:1px solid rgba(185,150,107,.5);padding:18px 0 12px}
+.count b{display:block;font-weight:300;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-family:var(--sans);font-size:.58rem;letter-spacing:.28em;color:var(--gold);text-transform:uppercase}
+.cal{max-width:310px;margin:0 auto}
+.cal .month{font-size:1.5rem;letter-spacing:.2em;font-weight:300;margin-bottom:18px;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:6px;font-family:var(--sans);font-size:.85rem;font-weight:300}
+.grid .h{color:var(--gold);font-size:.62rem;letter-spacing:.14em;padding-bottom:8px}
+.grid i{font-style:normal;display:grid;place-items:center;height:38px;opacity:.85}
+.grid i.on{position:relative;opacity:1;font-weight:500;color:var(--wine-deep)}
+.grid i.on::before{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:var(--gold-soft);z-index:-1;box-shadow:0 0 0 4px rgba(217,194,163,.18)}
+.grid i.on{z-index:0}
+.btn{display:inline-block;margin-top:38px;padding:16px 30px;font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;
+  color:var(--ivory);background:var(--wine);border:1px solid var(--wine);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:transparent;color:var(--wine)}
+.dark .btn{background:transparent;color:var(--gold-soft);border-color:var(--gold)}
+.dark .btn:hover{background:var(--gold);color:var(--wine-deep)}
+
+/* ---------- LUGARES ---------- */
+.place .time{font-size:3.1rem;font-weight:300;line-height:1;margin:8px 0 4px;color:var(--wine)}
+.place h2{margin-top:22px}
+.place .where{font-style:italic;color:var(--gold);margin-top:6px;font-size:1.25rem}
+.map{margin-top:34px;height:270px;padding:7px;background:#fff;border:1px solid var(--gold-soft);box-shadow:0 18px 40px rgba(91,15,34,.15)}
+.map iframe{width:100%;height:100%;border:0;filter:sepia(.25) saturate(.9)}
+
+/* ---------- ITINERARIO ---------- */
+.tl{margin-top:44px;position:relative;text-align:left}
+.tl::before{content:"";position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:rgba(185,150,107,.5)}
+.tl div{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:34px;position:relative}
+.tl div::after{content:"";position:absolute;left:50%;top:.7em;width:9px;height:9px;margin-left:-4.5px;transform:rotate(45deg);background:var(--gold)}
+.tl time{text-align:right;padding-right:28px;font-size:1.55rem;font-weight:300;line-height:1.2;color:var(--gold-soft)}
+.tl time small{font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;margin-left:4px}
+.tl span{padding-left:28px;font-size:1.25rem;font-style:italic;line-height:1.35;padding-top:2px}
+.dress{margin-top:70px;padding-top:56px;border-top:1px solid rgba(185,150,107,.35)}
+.dress .big{font-size:3rem;font-weight:300;letter-spacing:.08em;margin-top:10px}
+
+/* ---------- CIERRE ---------- */
+.end .script{font-size:3.4rem;color:var(--wine);line-height:1.1;margin-bottom:14px}
+.end .sig{font-size:3.2rem;color:var(--wine);margin-top:26px}
+
+/* ---------- ENTRADAS ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s ease,transform 1.1s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.env,.scroll{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<audio id="bg" loop><source src="assets/song.mp3" type="audio/mpeg"></audio>
+
+<div id="env">
+  <button class="env" id="envBtn" aria-label="Abrir invitación">
+    <div class="back"></div><div class="flap"></div><div class="pocket"></div>
+    <div class="seal">N&amp;A</div>
+  </button>
+  <div class="env-hint">Toca para abrir</div>
+</div>
+
+<button id="music" aria-label="Música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+
+<main class="page">
+
+  <!-- PORTADA -->
+  <section class="dark hero" id="top">
+    <div class="small rv">Nuestra boda</div>
+    <h1 class="names script rv">Naomi<span class="amp">&amp;</span>Alexis</h1>
+    <p class="full rv">Naomi Ornelas Gil<br>Alexis Quezada Estrada</p>
+    <div class="date rv">29 · 12 · 2026<small>Martes</small></div>
+    <div class="scroll"></div>
+  </section>
+
+  <!-- BENDICIÓN Y PADRINOS -->
+  <section class="bless">
+    <p class="lead rv">Con la bendición de nuestros padres</p>
+    <div class="rule rv"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
+    <div class="padrinos rv">
+      <div class="small">Nuestros padrinos</div>
+      <div class="script">Martha Amezcua Garibay<span>y</span>Juan Manuel Estrada Gómez</div>
+    </div>
+  </section>
+
+  <!-- CUENTA ATRÁS + CALENDARIO -->
+  <section class="dark">
+    <div class="small rv">Faltan</div>
+    <div class="count rv" id="count">
+      <div><b id="d">00</b><span>Días</span></div>
+      <div><b id="h">00</b><span>Horas</span></div>
+      <div><b id="m">00</b><span>Min</span></div>
+      <div><b id="s">00</b><span>Seg</span></div>
+    </div>
+    <div class="cal rv">
+      <div class="month">Diciembre 2026</div>
+      <div class="grid" id="cal"></div>
+    </div>
+    <button class="btn rv" id="ics">Agregar al calendario</button>
+  </section>
+
+  <!-- CEREMONIA -->
+  <section class="place">
+    <div class="small rv">Ceremonia religiosa</div>
+    <div class="time script rv" style="font-family:var(--serif)">1:00 pm</div>
+    <h2 class="rv">La Purísima Concepción</h2>
+    <div class="map rv"><iframe id="mapA" title="Mapa de la ceremonia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <a class="btn rv" id="linkA" target="_blank" rel="noopener">Cómo llegar</a>
+  </section>
+
+  <!-- RECEPCIÓN -->
+  <section class="place paper">
+    <div class="small rv">Recepción</div>
+    <div class="time rv">2:00 pm</div>
+    <h2 class="rv">Casa Luna</h2>
+    <div class="map rv"><iframe id="mapB" title="Mapa de la recepción" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <a class="btn rv" id="linkB" target="_blank" rel="noopener">Cómo llegar</a>
+  </section>
+
+  <!-- ITINERARIO + VESTIMENTA -->
+  <section class="dark">
+    <h2 class="rv">Itinerario</h2>
+    <div class="tl">
+      <div class="rv"><time>1:00<small>PM</small></time><span>Ceremonia religiosa</span></div>
+      <div class="rv"><time>2:00<small>PM</small></time><span>Recepción</span></div>
+      <div class="rv"><time>2:30<small>PM</small></time><span>Boda civil</span></div>
+      <div class="rv"><time>3:00<small>PM</small></time><span>Mariachi</span></div>
+      <div class="rv"><time>4:00<small>PM</small></time><span>Banquete</span></div>
+      <div class="rv"><time>5:00<small>PM</small></time><span>Vals</span></div>
+      <div class="rv"><time>7:00<small>PM</small></time><span>Norteño</span></div>
+      <div class="rv"><time>11:00<small>PM</small></time><span>Banda</span></div>
+    </div>
+    <div class="dress rv">
+      <div class="small">Código de vestimenta</div>
+      <div class="big">Formal</div>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="end">
+    <div class="script rv">Gracias por acompañarnos</div>
+    <p class="rv">Tu presencia hará de este día un recuerdo inolvidable.</p>
+    <div class="script sig rv">Naomi &amp; Alexis</div>
+  </section>
+
+</main>
+
+<script>
+/* ==========  CONFIGURACIÓN (editar aquí)  ==========
+   Para cada lugar: "q" = texto de búsqueda para el mapa embebido y
+   "link" = enlace exacto de Google Maps (pegar el link directo cuando lo tengan).
+   Si "link" queda vacío, se genera una búsqueda de Google Maps con "q". */
+const CFG = {
+  fecha: "2026-12-29T13:00:00-06:00",
+  ceremonia: { q: "Parroquia La Purísima Concepción", link: "" },
+  recepcion: { q: "Casa Luna", link: "" }
+};
+
+/* ---- Mapas ---- */
+function setMap(id, linkId, o){
+  document.getElementById(id).src = "https://maps.google.com/maps?q=" + encodeURIComponent(o.q) + "&z=15&output=embed";
+  document.getElementById(linkId).href = o.link || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(o.q);
+}
+setMap("mapA","linkA",CFG.ceremonia);
+setMap("mapB","linkB",CFG.recepcion);
+
+/* ---- Calendario: diciembre 2026 empieza en martes ---- */
+(function(){
+  const g = document.getElementById("cal");
+  let h = "";
+  ["D","L","M","M","J","V","S"].forEach(d => h += `<div class="h">${d}</div>`);
+  for(let i=0;i<2;i++) h += "<i></i>";
+  for(let d=1; d<=31; d++) h += `<i${d===29?' class="on"':''}>${d}</i>`;
+  g.innerHTML = h;
+})();
+
+/* ---- Cuenta atrás ---- */
+(function(){
+  const t = new Date(CFG.fecha).getTime(), p = n => String(n).padStart(2,"0");
+  function tick(){
+    let s = Math.max(0, Math.floor((t - Date.now())/1000));
+    const d = Math.floor(s/86400); s%=86400;
+    const h = Math.floor(s/3600); s%=3600;
+    document.getElementById("d").textContent = p(d);
+    document.getElementById("h").textContent = p(h);
+    document.getElementById("m").textContent = p(Math.floor(s/60));
+    document.getElementById("s").textContent = p(s%60);
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ---- Agregar al calendario (.ics) ---- */
+document.getElementById("ics").onclick = function(){
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Invytia//Boda Naomi y Alexis//ES","BEGIN:VEVENT",
+    "DTSTART:20261229T190000Z","DTEND:20261230T060000Z","SUMMARY:Boda de Naomi y Alexis",
+    "LOCATION:Parroquia La Purísima Concepción / Casa Luna","DESCRIPTION:Ceremonia religiosa 1:00 pm · Recepción 2:00 pm",
+    "END:VEVENT","END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
+  a.download = "Boda_Naomi_y_Alexis.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
+/* ---- Sobre y música ---- */
+const audio = document.getElementById("bg"), music = document.getElementById("music");
+document.getElementById("envBtn").onclick = function(){
+  this.classList.add("open");
+  audio.play().catch(()=>{});
+  setTimeout(()=>{
+    document.getElementById("env").classList.add("gone");
+    music.style.display = "grid";
+    document.querySelectorAll("#top .rv").forEach((el,i)=>setTimeout(()=>el.classList.add("in"), 250+i*260));
+  }, 900);
+};
+music.onclick = () => { audio.paused ? audio.play() : audio.pause(); music.style.opacity = audio.paused ? .55 : 1; };
+
+/* ---- Aparición al hacer scroll ---- */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {threshold:.15});
+document.querySelectorAll(".rv").forEach(el => { if(!el.closest("#top")) io.observe(el); });
+</script>
+</body>
+</html>
